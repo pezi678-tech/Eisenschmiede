@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eisenschmiede – MSO · Kraftraum</title>
+  <meta name="description" content="Wissensbasis für den Kraftraum: Übungen, Geräte, Trainingsziele und Trainingswissen.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Eisenschmiede</span>
+      <span class="brand-tag">MSO</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="exercises.html">Übungen</a>
+      <a href="equipment.html">Geräte</a>
+      <a href="goals.html">Trainingsziele</a>
+      <a href="knowledge.html">Trainingswissen</a>
+      <a href="calculator.html">Kalorienrechner</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Willkommen in der Eisenschmiede</h1>
+  <p class="page-intro">
+    Hier findest du alle Übungen, Geräte und Trainingsgrundlagen für dein Training
+    im Kraftraum — direkt am Gerät nachschlagbar.
+  </p>
+
+  <h2>So nutzt du diese Seite</h2>
+  <p class="page-intro">
+    <strong>1.</strong> Wähle dein Trainingsziel. &nbsp;
+    <strong>2.</strong> Schlag die passenden Übungen nach. &nbsp;
+    <strong>3.</strong> Check vor jedem Satz die Technikhinweise.
+  </p>
+
+  <div class="grid">
+    <a class="tile" href="exercises.html" style="border-top-color: var(--c-ruecken)">
+      <h3>Übungen</h3>
+      <p>Alle Übungen mit Anleitung, Technik-Check und häufigen Fehlern — nach Muskelgruppen gefiltert.</p>
+    </a>
+    <a class="tile" href="equipment.html" style="border-top-color: var(--c-beine)">
+      <h3>Geräte</h3>
+      <p>Was kann welches Gerät, wie stellst du es richtig ein und worauf musst du achten?</p>
+    </a>
+    <a class="tile" href="goals.html" style="border-top-color: var(--c-brust)">
+      <h3>Trainingsziele</h3>
+      <p>Muskelaufbau, Körperkomposition oder Kraftausdauer — die wichtigsten Regeln auf einen Blick.</p>
+    </a>
+    <a class="tile" href="knowledge.html" style="border-top-color: var(--c-arme)">
+      <h3>Trainingswissen</h3>
+      <p>Sätze, Wiederholungen, Pausen, Progression und Regeneration — kompakt erklärt.</p>
+    </a>
+    <a class="tile" href="calculator.html" style="border-top-color: var(--c-rumpf)">
+      <h3>Kalorienrechner</h3>
+      <p>Schätze deinen Energiebedarf — ohne Speicherung, alles bleibt auf deinem Gerät.</p>
+    </a>
+  </div>
+
+  <div class="safety-box">
+    <h2>Sicherheitsregeln im Kraftraum</h2>
+    <ol>
+      <li><strong>Technik vor Gewicht.</strong> Erst sauber, dann schwer.</li>
+      <li><strong>Aufwärmen</strong> vor jedem Training.</li>
+      <li><strong>Geräte einstellen,</strong> bevor du startest (Sitzhöhe, Polster, Gewicht).</li>
+      <li><strong>Hanteln und Matten zurückräumen</strong> — die Nächsten trainieren nach dir.</li>
+      <li><strong>Bei Schmerzen:</strong> Übung abbrechen und die Lehrkraft ansprechen.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+  /* Aktuelle Seite in der Navigation hervorheben */
+  document.querySelectorAll('.nav a').forEach(a => {
+    if (a.getAttribute('href') === location.pathname.split('/').pop()) {
+      a.setAttribute('aria-current', 'page');
+    }
+  });
+</script>
+</body>
+</html>

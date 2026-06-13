@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übungen · Eisenschmiede – MSO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-name">Eisenschmiede</span>
+      <span class="brand-tag">MSO</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="exercises.html" aria-current="page">Übungen</a>
+      <a href="equipment.html">Geräte</a>
+      <a href="goals.html">Trainingsziele</a>
+      <a href="knowledge.html">Trainingswissen</a>
+      <a href="calculator.html">Kalorienrechner</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h1>Übungen</h1>
+  <p class="page-intro">
+    Tippe auf eine Karte für Anleitung, Technik-Check und häufige Fehler.
+    Mit den Buttons filterst du nach Muskelgruppe.
+  </p>
+
+  <!-- Filter-Chips werden von js/main.js automatisch erzeugt -->
+  <div id="filterbar" class="filterbar" role="group" aria-label="Nach Muskelgruppe filtern"></div>
+
+  <!-- Übungskarten werden von js/main.js aus data/exercises.json erzeugt -->
+  <div id="exercise-list" class="grid" style="grid-template-columns: 1fr; max-width: 760px;">
+    <p class="hint">Übungen werden geladen …</p>
+  </div>
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+/* ==========================================================================
+   EISENSCHMIEDE – MSO · Stylesheet
+   Aufbau: 1. Design-Tokens  2. Grundlagen  3. Navigation  4. Karten & Raster
+           5. Übungskarten  6. Filter  7. Tabs & Tabellen  8. Rechner
+           9. Hilfsklassen  10. Responsive & Bedienhilfen
+   ========================================================================== */
+
+/* 1. DESIGN-TOKENS ------------------------------------------------------- */
+:root {
+  /* Grundfarben ("Eisen & Werkstatt") */
+  --ink: #1b1e24;            /* Eisengrau, fast schwarz: Text & Navigation */
+  --ink-soft: #4b515c;       /* abgeschwächtes Grau für Nebentext */
+  --bg: #f4f5f7;             /* heller Werkstattboden: Seitenhintergrund */
+  --card: #ffffff;           /* Kartenflächen */
+  --line: #dfe2e8;           /* feine Trennlinien */
+  --accent: #2f3640;         /* Stahlton für Buttons & aktive Elemente */
+
+  /* Muskelgruppen-Farben (kodieren NUR Muskelgruppen) */
+  --c-brust: #d64545;
+  --c-ruecken: #3b6fb5;
+  --c-beine: #3f9d5c;
+  --c-schultern: #e08a2e;
+  --c-arme: #7b5cb8;
+  --c-rumpf: #2ba8a0;
+  --c-ganzkoerper: #6b7280;
+
+  /* Typografie: nur Systemschriften – keine externen Dienste */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(27, 30, 36, 0.08), 0 4px 14px rgba(27, 30, 36, 0.06);
+  --maxw: 1100px;
+}
+
+/* 2. GRUNDLAGEN ----------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 18px;             /* groß genug zum Lesen im Stehen am Gerät */
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 8px 0 4px;
+}
+
+h2 { font-size: 1.25rem; font-weight: 700; margin: 32px 0 12px; }
+
+.page-intro { color: var(--ink-soft); margin: 0 0 20px; max-width: 60ch; }
+
+a { color: var(--c-ruecken); }
+
+img { max-width: 100%; display: block; border-radius: 10px; }
+
+/* 3. NAVIGATION ----------------------------------------------------------- */
+.topbar {
+  background: var(--ink);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+/* Markenzug: das "Typenschild" der Eisenschmiede */
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  margin-right: auto;
+}
+
+.brand-name {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 1.05rem;
+}
+
+.brand-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  background: #fff;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.nav a {
+  color: #d7dae0;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 9px 12px;           /* große Touch-Fläche */
+  border-radius: 8px;
+}
+
+.nav a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.nav a[aria-current="page"] { background: #fff; color: var(--ink); }
+
+/* 4. KARTEN & RASTER ------------------------------------------------------ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+/* Einstiegskacheln auf der Startseite */
+.tile {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 18px;
+  border-top: 5px solid var(--accent);
+}
+
+.tile:hover { box-shadow: 0 6px 18px rgba(27, 30, 36, 0.14); }
+
+.tile h3 { margin: 0 0 6px; font-size: 1.1rem; }
+
+.tile p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* Sicherheitsblock: immer sichtbar, kein Aufklappen */
+.safety-box {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--c-schultern);
+  padding: 18px 20px;
+  margin: 28px 0;
+}
+
+.safety-box h2 { margin-top: 0; }
+
+.safety-box ol { margin: 0; padding-left: 22px; }
+
+.safety-box li { margin: 6px 0; }
+
+/* 5. ÜBUNGSKARTEN (Akkordeon mit <details>) ------------------------------- */
+.exercise {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--mg, var(--c-ganzkoerper)); /* Muskelfarbe */
+  overflow: hidden;
+}
+
+/* Muskelgruppen-Farbe je Karte über eine Variable setzen */
+.mg-brust       { --mg: var(--c-brust); }
+.mg-ruecken     { --mg: var(--c-ruecken); }
+.mg-beine       { --mg: var(--c-beine); }
+.mg-schultern   { --mg: var(--c-schultern); }
+.mg-arme        { --mg: var(--c-arme); }
+.mg-rumpf       { --mg: var(--c-rumpf); }
+.mg-ganzkoerper { --mg: var(--c-ganzkoerper); }
+
+.exercise summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.exercise summary::-webkit-details-marker { display: none; }
+
+.exercise summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.exercise[open] summary::after { content: "–"; }
+
+.exercise-title { font-weight: 700; font-size: 1.05rem; }
+
+.exercise-equipment {
+  width: 100%;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.exercise-body { padding: 0 18px 18px; border-top: 1px solid var(--line); }
+
+.exercise-body h4 {
+  margin: 16px 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.exercise-body ul, .exercise-body ol { margin: 0; padding-left: 22px; }
+
+.exercise-body li { margin: 4px 0; }
+
+/* Badges */
+.badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  color: var(--ink-soft);
+  background: #fff;
+  white-space: nowrap;
+}
+
+.badge-mg {
+  border-color: var(--mg, var(--line));
+  color: var(--mg, var(--ink-soft));
+}
+
+/* Sicherheits-Hinweis innerhalb der Karte */
+.safety-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: #fff7ed;
+  border: 1px solid #f5d9b8;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* Video: erst auf Klick laden */
+.video-block { margin-top: 14px; }
+
+.video-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.video-btn:hover { background: #20242c; }
+
+.video-source { font-size: 0.85rem; color: var(--ink-soft); margin-top: 6px; }
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+/* 6. FILTER (Muskelgruppen-Chips) ----------------------------------------- */
+.filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 16px;           /* mind. 44px hohe Touch-Fläche inkl. Zeilenhöhe */
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--chip, var(--accent));
+  background: var(--chip, var(--accent));
+  color: #fff;
+}
+
+.chip-brust       { --chip: var(--c-brust); }
+.chip-ruecken     { --chip: var(--c-ruecken); }
+.chip-beine       { --chip: var(--c-beine); }
+.chip-schultern   { --chip: var(--c-schultern); }
+.chip-arme        { --chip: var(--c-arme); }
+.chip-rumpf       { --chip: var(--c-rumpf); }
+.chip-ganzkoerper { --chip: var(--c-ganzkoerper); }
+
+/* 7. TABS (Trainingsziele) & TABELLEN ------------------------------------- */
+.tabbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+.tab {
+  font: inherit;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tabpanel[hidden] { display: none; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+}
+
+th, td { text-align: left; padding: 10px 14px; vertical-align: top; }
+
+th {
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+tr:nth-child(even) td { background: #f8f9fb; }
+
+/* Merksatz-Element ("in Eisen gegossen") */
+.merksatz {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.merksatz::before { content: "Merksatz: "; opacity: 0.65; font-weight: 600; }
+
+/* 8. RECHNER --------------------------------------------------------------- */
+.calc-form { display: grid; gap: 14px; max-width: 560px; }
+
+.calc-form label { font-weight: 700; font-size: 0.95rem; display: block; margin-bottom: 4px; }
+
+.calc-form input, .calc-form select {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: #fff;
+}
+
+.calc-form input:focus, .calc-form select:focus { border-color: var(--accent); outline: none; }
+
+.btn {
+  font: inherit;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 22px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #20242c; }
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.result-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  text-align: center;
+}
+
+.result-card .value { font-size: 1.5rem; font-weight: 800; }
+
+.result-card .label { font-size: 0.82rem; color: var(--ink-soft); }
+
+.disclaimer {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #fff7ed;
+  border: 1px solid #f5d9b8;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* 9. HILFSKLASSEN ----------------------------------------------------------- */
+.hint { color: var(--ink-soft); font-size: 0.9rem; }
+
+.steps-list { counter-reset: step; list-style: none; padding-left: 0; margin: 0; }
+
+.steps-list li {
+  counter-increment: step;
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.steps-list li::before {
+  content: counter(step);
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--mg, var(--accent));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* 10. RESPONSIVE & BEDIENHILFEN --------------------------------------------- */
+:focus-visible { outline: 3px solid var(--c-ruecken); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .grid { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; }
+}

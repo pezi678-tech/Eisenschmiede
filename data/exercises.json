@@ -1,0 +1,120 @@
+{
+  "exercises": [
+    {
+      "id": "latzug-brust",
+      "name": "Latzug zur Brust",
+      "muscleGroup": "ruecken",
+      "equipment": "Latzug-Maschine",
+      "mainMuscles": "Breiter Rückenmuskel (Latissimus); unterstützend: Bizeps, hintere Schulter",
+      "difficulty": "leicht",
+      "steps": [
+        "Stelle das Beinpolster so ein, dass deine Oberschenkel fest fixiert sind.",
+        "Greife die Stange etwas breiter als schulterbreit und setz dich aufrecht hin.",
+        "Zieh die Stange kontrolliert bis zum oberen Brustbereich — Ellenbogen nach unten-hinten.",
+        "Halte kurz die Spannung.",
+        "Lass die Stange langsam und kontrolliert wieder nach oben."
+      ],
+      "technique": [
+        "Brust raus, leicht zurücklehnen und Position halten",
+        "Schultern aktiv von den Ohren wegziehen",
+        "Bewegung aus dem Rücken, nicht aus Schwung"
+      ],
+      "mistakes": [
+        "Mit Schwung arbeiten und weit zurücklehnen",
+        "Stange in den Nacken ziehen",
+        "Nur halbe Bewegung ausführen"
+      ],
+      "safety": "Stange nie in den Nacken ziehen. Gewicht so wählen, dass jede Wiederholung kontrolliert bleibt.",
+      "alternative": "TRX Row (leichter) oder Rudern am Kabelzug",
+      "image": "",
+      "video": { "url": "", "source": "" }
+    },
+    {
+      "id": "bankdruecken-langhantel",
+      "name": "Bankdrücken mit der Langhantel",
+      "muscleGroup": "brust",
+      "equipment": "Langhantel + Trainingsbank",
+      "mainMuscles": "Großer Brustmuskel; unterstützend: Trizeps, vordere Schulter",
+      "difficulty": "mittel",
+      "steps": [
+        "Leg dich so auf die Bank, dass die Stange über deinen Augen ist.",
+        "Greife etwas breiter als schulterbreit, Füße fest auf den Boden.",
+        "Heb die Stange aus der Ablage und halte sie über der Brust.",
+        "Senke die Stange langsam zur Brustmitte ab.",
+        "Drücke die Stange kontrolliert nach oben, ohne die Ellenbogen ganz durchzustrecken."
+      ],
+      "technique": [
+        "Schulterblätter zusammenziehen und auf die Bank drücken",
+        "Unterarme bleiben senkrecht unter der Stange",
+        "Stange berührt die Brust nur leicht — nicht abprallen lassen"
+      ],
+      "mistakes": [
+        "Stange auf der Brust abfedern",
+        "Po hebt von der Bank ab",
+        "Zu breiter oder zu schmaler Griff"
+      ],
+      "safety": "Nur mit Trainingspartner als Sicherung üben. Lieber leichter starten und sauber drücken.",
+      "alternative": "Brustpresse (Maschine) oder Liegestütz",
+      "image": "",
+      "video": { "url": "", "source": "" }
+    },
+    {
+      "id": "beinpresse",
+      "name": "Beinpresse",
+      "muscleGroup": "beine",
+      "equipment": "Beinpresse",
+      "mainMuscles": "Vorderer Oberschenkel (Quadrizeps), Gesäß; unterstützend: hinterer Oberschenkel",
+      "difficulty": "leicht",
+      "steps": [
+        "Stelle die Rückenlehne ein und setz dich mit dem ganzen Rücken ans Polster.",
+        "Stelle die Füße etwa schulterbreit mittig auf die Platte.",
+        "Löse die Sicherung und beuge die Beine langsam Richtung Brust.",
+        "Stoppe, bevor der untere Rücken vom Polster abhebt.",
+        "Drücke die Platte kontrolliert zurück, ohne die Knie ganz durchzustrecken."
+      ],
+      "technique": [
+        "Knie zeigen immer in Richtung der Fußspitzen",
+        "Unterer Rücken bleibt die ganze Zeit am Polster",
+        "Bewegung gleichmäßig — nicht aus dem Schwung drücken"
+      ],
+      "mistakes": [
+        "Knie ganz durchstrecken (\"einrasten\")",
+        "Zu tief beugen, sodass der Rücken abrollt",
+        "Knie fallen nach innen"
+      ],
+      "safety": "Sicherungshebel erst lösen, wenn die Füße fest auf der Platte stehen — und am Ende wieder einrasten.",
+      "alternative": "Kniebeuge mit dem eigenen Körpergewicht oder mit Kurzhanteln",
+      "image": "",
+      "video": { "url": "", "source": "" }
+    },
+    {
+      "id": "unterarmstuetz",
+      "name": "Unterarmstütz (Plank)",
+      "muscleGroup": "rumpf",
+      "equipment": "Weichmatte",
+      "mainMuscles": "Gerade und seitliche Bauchmuskulatur, Rumpfstabilisatoren",
+      "difficulty": "leicht",
+      "steps": [
+        "Geh auf der Matte in den Unterarmstütz — Ellenbogen unter den Schultern.",
+        "Stelle die Füße hüftbreit auf, Beine gestreckt.",
+        "Spanne Bauch und Gesäß an, sodass dein Körper eine Linie bildet.",
+        "Halte die Position ruhig und atme gleichmäßig weiter.",
+        "Halte so lange, wie du die Linie sauber halten kannst."
+      ],
+      "technique": [
+        "Kopf in Verlängerung der Wirbelsäule, Blick zur Matte",
+        "Hüfte weder durchhängen lassen noch nach oben schieben",
+        "Lieber kürzer und sauber als lang und krumm"
+      ],
+      "mistakes": [
+        "Hüfte hängt durch (Hohlkreuz)",
+        "Po zu hoch in der Luft",
+        "Luft anhalten"
+      ],
+      "safety": "Bei Schmerzen im unteren Rücken sofort abbrechen und die Position prüfen.",
+      "alternative": "Unterarmstütz auf den Knien (leichter)",
+      "image": "",
+      "video": { "url": "", "source": "" }
+    }
+  ]
+}
